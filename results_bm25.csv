@@ -1,0 +1,37 @@
+﻿id,type,question,expected,answer,pages,seconds,correct,made_up,model_memory_gb
+1,easy,How many credits does CS-501-MJ Advanced Operating System have?,4 (page 8),4,17 4 8 66,2.33,,,1.17
+2,easy,What are the total marks for CS-503-MJ Principles of Programming Languages?,50 (page 4),35,4 14 5 4,18.11,,,1.17
+3,easy,How many hours per week is the lab course CS-505-MJP?,4 (page 20),4,4 5 6 5,20.89,,,1.17
+4,easy,What is the course name of CS-551-MJ?,Design and Analysis of Algorithms (page 5),The course name of CS-551-MJ is Design and Analysis of Algorithms.,5 25 4 6,4.87,,,1.17
+5,easy,How many hours is the On Job Training in Semester II?,120 (page 5),120,5 68 68 7,2.5,,,1.17
+6,easy,How many end semester marks does CS-502-MJ Artificial Intelligence have?,70 (page 11),CS-502-MJ Artificial Intelligence has 70 marks for the end semester.,20 11 4 13,4.2,,,1.17
+7,easy,What is Unit 3 of the Artificial Intelligence course?,Game Theory (page 12),Unit 3 of the Artificial Intelligence course is Introduction to Explainable AI.,11 13 20 11,3.87,,,1.17
+8,easy,Which course has the code CS-512-MJ?,Cloud Computing (page 4),The course with the code CS-512-MJ is Cloud Computing.,4 4 53 5,16.03,,,1.17
+9,easy,How many teaching hours are given to Signal Handling in Advanced Operating System?,7 (page 9),CO6: Learn the concept of signal handling with practical implementation,8 17 8 46,3.63,,,1.17
+10,easy,Who wrote Artificial Intelligence: A Modern Approach?,S. Russell and P. Norvig (page 13),"[Page 1] SPPU M.Sc. Computer Science Syllabus 2023-24 1 Savitribai Phule Pune University M.Sc. Computer Science (2023) CS-502-MJ : Artificial Intelligence No. of Credits: 4 Teaching Scheme Theory: 4 Hrs/Week Examination Scheme Continuous Evaluation: 30 Marks End Semester : 70 Marks Prerequisite  Data Structure and Algorithm.  Discrete mathematics.  Knowledge of Programming Language  Data Analytics Skill Objectives  To understand the concept of Artificial Intelligence (AI) in the form of various tasks.  To understand Problem Solving using various searching strategies for AI.  To understand multi-agent environment.  To acquaint with the fundamentals of knowledge and reasoning.  To understand Fundamentals of Game Theory.  To explore of AI applications. Course Outcomes On Completion of this course, student will be able to - CO1: Understand the fundamental concepts of Artificial Intelligence. CO2: Identify and apply appropriate search strategies for AI problem. CO3: Identify knowledge and represent AI algorithms using various techniques. CO4: Implement ideas to design and develop AI solutions for complex challenges. CO5: Analyze the performance of AI models and interpret their results. CO6: Implement ideas underlying modern logical inference systems. CO7: Understand recent trends and future scope of AI. Unit No. Name of Unit Teaching Hours CO Targeted 1 Introduction to Artificial Intelligence 6 CO1, CO2 1.1 Introduction to Artificial Intelligence 1.2 Foundations of Artificial Intelligence 1.3 History of Artificial Intelligence 1.4 AI Risks and Benefits 1.5 Characteristics of Intelligent Agents 1.6 Structure of Agents 1.7 Agents and Environments 1.8 Types of Intelligent Agents. 2 Problem Solving 10 CO2, CO3 2.1 Problems Solving methods 2.2 Problem-Solving Agents 2.3 Example Problems 2.4 Search Algorithms",13 11 11 20,50.8,,,1.17
+11,hard,What is the total number of teaching hours across all units of CS-502-MJ Artificial Intelligence?,60 (pages 11-13),The total number of teaching hours across all units of CS-502-MJ Artificial Intelligence is 16.,4 20 11 11,19.59,,,1.17
+12,hard,What is the total number of teaching hours across all units of CS-501-MJ?,60 (pages 8-10),4,4 5 7 5,17.43,,,1.17
+13,hard,Name the three major elective options in Semester I.,"Advance Databases and Web Technologies, Cloud Computing, C# .NET Programming (page 4)","The three major elective options in Semester I are:
+
+1. CS-510-MJ Advance Databases and Web Technologies
+2. CS-511-MJP Lab course on CS-510-MJ
+3. CS-512-MJ Cloud Computing",7 4 5 6,8.81,,,1.17
+14,hard,Which unit in Design and Analysis of Algorithms has the most teaching hours?,"Dynamic Programming, 12 hours (pages 43-44)",Unit No. 1 has the most teaching hours.,43 43 51 39,3.94,,,1.17
+15,hard,Name the Major Core theory courses in Semester II.,"Design and Analysis of Algorithms, Mobile App Development Technologies, Software Project Management (page 5)","The Major Core theory courses in Semester II are:
+
+- CS-551-MJ Design and Analysis of Algorithms
+- CS-552-MJ Mobile App Development Technologies
+- CS-553-MJ Software Project Management
+- CS-554-MJP Lab course on CS-551-MJ
+- CS-555-MJP Lab course on CS-552-MJ",7 5 6 4,13.02,,,1.17
+16,hard,Which Major Core theory courses are taught in Semester III?,"Software Architecture and Design Pattern, Machine Learning, Internet of Things (page 6)","CS-601-MJ Software Architecture and Design Pattern
+CS-602-MJ Machine Learning",7 6 4 5,5.07,,,1.17
+17,hard,How many credits and total marks does Full Time Industrial Training carry?,"12 credits, 300 marks (page 7)",Full Time Industrial Training (IT) - 12 - - 90 210 300,7 55 68 5,18.48,,,1.17
+18,hard,Which unit of the Web Services course has the most teaching hours?,"Describing, Registering and Discovering Web Services, 11 hours (page 61)","The unit with the most teaching hours is Unit No. 2, which is titled ""Web Services Architecture"" and has 4 teaching hours.",60 60 62 27,5.6,,,1.17
+19,hard,Which examples are given for key-value and column family databases?,Riak and Cassandra (page 23),"Examples given for key-value databases include Riak, while examples given for column family databases include Cassandra.",23 63 38 63,4.26,,,1.17
+20,hard,Compare the CE and EE marks of CS-531-RM and CS-503-MJ.,"CS-531: 30 and 70. CS-503: 15 and 35 (pages 14, 39)",Not found in the document.,7 4 6 5,2.96,,,1.17
+21,absent,What is the annual fee for M.Sc. Computer Science?,Not found in the document.,Not found in the document.,22 25 2 40,3.02,,,1.17
+22,absent,What is the intake capacity of the course?,Not found in the document.,Not found in the document.,25 22 49 40,2.85,,,1.17
+23,absent,What is the minimum attendance percentage required?,Not found in the document.,Not found in the document.,52 51 49 35,15.15,,,1.17
+24,absent,Who is the head of the Computer Science department?,Not found in the document.,Not found in the document.,38 38 26 3,18.66,,,1.17
+25,absent,What is the last date for admission?,Not found in the document.,Not found in the document.,26 59 26 49,17.97,,,1.17

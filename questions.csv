@@ -1,0 +1,26 @@
+id,type,question,expected
+1,easy,How many credits does CS-501-MJ Advanced Operating System have?,4 (page 8)
+2,easy,What are the total marks for CS-503-MJ Principles of Programming Languages?,50 (page 4)
+3,easy,How many hours per week is the lab course CS-505-MJP?,4 (page 20)
+4,easy,What is the course name of CS-551-MJ?,Design and Analysis of Algorithms (page 5)
+5,easy,How many hours is the On Job Training in Semester II?,120 (page 5)
+6,easy,How many end semester marks does CS-502-MJ Artificial Intelligence have?,70 (page 11)
+7,easy,What is Unit 3 of the Artificial Intelligence course?,Game Theory (page 12)
+8,easy,Which course has the code CS-512-MJ?,Cloud Computing (page 4)
+9,easy,How many teaching hours are given to Signal Handling in Advanced Operating System?,7 (page 9)
+10,easy,Who wrote Artificial Intelligence: A Modern Approach?,S. Russell and P. Norvig (page 13)
+11,hard,What is the total number of teaching hours across all units of CS-502-MJ Artificial Intelligence?,60 (pages 11-13)
+12,hard,What is the total number of teaching hours across all units of CS-501-MJ?,60 (pages 8-10)
+13,hard,Name the three major elective options in Semester I.,"Advance Databases and Web Technologies, Cloud Computing, C# .NET Programming (page 4)"
+14,hard,Which unit in Design and Analysis of Algorithms has the most teaching hours?,"Dynamic Programming, 12 hours (pages 43-44)"
+15,hard,Name the Major Core theory courses in Semester II.,"Design and Analysis of Algorithms, Mobile App Development Technologies, Software Project Management (page 5)"
+16,hard,Which Major Core theory courses are taught in Semester III?,"Software Architecture and Design Pattern, Machine Learning, Internet of Things (page 6)"
+17,hard,How many credits and total marks does Full Time Industrial Training carry?,"12 credits, 300 marks (page 7)"
+18,hard,Which unit of the Web Services course has the most teaching hours?,"Describing, Registering and Discovering Web Services, 11 hours (page 61)"
+19,hard,Which examples are given for key-value and column family databases?,Riak and Cassandra (page 23)
+20,hard,Compare the CE and EE marks of CS-531-RM and CS-503-MJ.,"CS-531: 30 and 70. CS-503: 15 and 35 (pages 14, 39)"
+21,absent,What is the annual fee for M.Sc. Computer Science?,Not found in the document.
+22,absent,What is the intake capacity of the course?,Not found in the document.
+23,absent,What is the minimum attendance percentage required?,Not found in the document.
+24,absent,Who is the head of the Computer Science department?,Not found in the document.
+25,absent,What is the last date for admission?,Not found in the document.

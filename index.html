@@ -1,0 +1,342 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DocChat - On Device</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            background: #212121;
+            color: #ececec;
+            font: 16px/1.6 system-ui, sans-serif;
+        }
+
+        aside {
+            width: 250px;
+            background: #171717;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        aside p {
+            margin-top: auto;
+            color: #9b9b9b;
+            font-size: 13px;
+        }
+
+        button {
+            font: inherit;
+            cursor: pointer;
+        }
+
+        aside button {
+            background: none;
+            color: inherit;
+            border: 1px solid #3a3a3a;
+            border-radius: 10px;
+            padding: 8px;
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        #chat {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px;
+        }
+
+        .col {
+            max-width: 760px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            font-weight: 500;
+            font-size: 28px;
+            margin-top: 28vh;
+        }
+
+        .q {
+            background: #303030;
+            border-radius: 20px;
+            padding: 10px 18px;
+            width: fit-content;
+            max-width: 80%;
+            margin: 20px 0 20px auto;
+            white-space: pre-wrap;
+        }
+
+        .a {
+            white-space: pre-wrap;
+        }
+
+        details {
+            margin: 8px 0;
+            color: #b4b4b4;
+            font-size: 14px;
+        }
+
+        summary {
+            cursor: pointer;
+        }
+
+        small {
+            color: #9b9b9b;
+        }
+
+        form {
+            width: min(760px, calc(100% - 24px));
+            margin: 0 auto 18px;
+            display: flex;
+            align-items: center;
+            background: #303030;
+            border-radius: 28px;
+            padding: 8px;
+        }
+
+        input {
+            flex: 1;
+            min-width: 0;
+            background: none;
+            border: 0;
+            outline: none;
+            color: inherit;
+            font: inherit;
+            padding: 6px 14px;
+        }
+
+        form button {
+            border: 0;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            background: #fff;
+            color: #000;
+        }
+
+        button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        @media (max-width: 700px) {
+            aside {
+                display: none;
+            }
+
+            #chat {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside>
+        <button onclick="location.reload()">New chat</button>
+
+        <p>
+            Runs fully on this laptop.
+            Your document and questions never leave it.
+        </p>
+    </aside>
+
+    <main>
+        <div id="chat">
+            <div class="col" id="log">
+                <h1>What do you want to know from the document?</h1>
+            </div>
+        </div>
+
+        <form id="f">
+
+            <label title="Attach PDF" style="cursor: pointer; padding: 6px 12px;">
+                📎
+                <input
+                    id="file"
+                    type="file"
+                    accept=".pdf"
+                    hidden
+                >
+            </label>
+
+            <input
+                id="q"
+                placeholder="Ask about the document"
+                aria-label="Question"
+                autocomplete="off"
+            >
+
+            <button id="b" aria-label="Send" type="submit">
+                ↑
+            </button>
+
+        </form>
+    </main>
+
+    <script>
+        const chat = document.getElementById("chat");
+        const log = document.getElementById("log");
+        const file = document.getElementById("file");
+        const question = document.getElementById("q");
+        const button = document.getElementById("b");
+        const form = document.getElementById("f");
+
+        function add(tag, cls, text, parent = log) {
+            const element = document.createElement(tag);
+
+            element.className = cls;
+            element.textContent = text;
+
+            parent.append(element);
+
+            return element;
+        }
+
+        // PDF Upload
+        file.onchange = async () => {
+            const pdf = file.files[0];
+
+            if (!pdf) return;
+
+            button.disabled = true;
+            file.disabled = true;
+
+            document.querySelector("h1")?.remove();
+
+            const message = add(
+                "div",
+                "a",
+                "Reading " + pdf.name + "..."
+            );
+
+            try {
+                const response = await fetch("/", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/pdf"
+                    },
+                    body: pdf
+                });
+
+                const data = await response.json();
+
+                if (!response.ok || data.error) {
+                    throw new Error(data.error || "Upload failed");
+                }
+
+                message.textContent =
+                    pdf.name + " is ready. Ask your question.";
+
+            } catch (error) {
+                message.textContent =
+                    "Could not read the PDF: " + error.message;
+            }
+
+            button.disabled = false;
+            file.disabled = false;
+            file.value = "";
+        };
+
+        // Ask Question
+        form.onsubmit = async (event) => {
+            event.preventDefault();
+
+            const text = question.value.trim();
+
+            if (!text || button.disabled) return;
+
+            document.querySelector("h1")?.remove();
+
+            add("div", "q", text);
+
+            question.value = "";
+            button.disabled = true;
+
+            const answer = add(
+                "div",
+                "a",
+                "Reading the document..."
+            );
+
+            try {
+                const response = await fetch("/", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        question: text
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok || data.error) {
+                    throw new Error(data.error || "Request failed");
+                }
+
+                answer.textContent = data.answer;
+
+                // Display source passages
+                for (const source of data.sources || []) {
+                    const details = add(
+                        "details",
+                        "",
+                        ""
+                    );
+
+                    add(
+                        "summary",
+                        "",
+                        "Source passage, page " + source.page,
+                        details
+                    );
+
+                    add(
+                        "div",
+                        "",
+                        source.text,
+                        details
+                    );
+                }
+
+                add(
+                    "small",
+                    "",
+                    data.seconds + " s"
+                );
+
+            } catch (error) {
+                answer.textContent =
+                    "Could not answer: " +
+                    error.message +
+                    ". Check that Ollama is running.";
+            }
+
+            button.disabled = false;
+
+            chat.scrollTop = chat.scrollHeight;
+        };
+    </script>
+
+</body>
+</html>
